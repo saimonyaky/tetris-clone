@@ -1,0 +1,140 @@
+[gd_scene format=4 uid="uid://b7i68khvmaf6k"]
+
+[ext_resource type="Script" uid="uid://dtkm30ud0v3we" path="res://Main.cs" id="1_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bjsinuhnwo8h2" path="res://tetrominoes.png" id="2_5vw27"]
+[ext_resource type="Script" uid="uid://be4rmrhj2ns8m" path="res://Piece.cs" id="8_vivmo"]
+[ext_resource type="PackedScene" uid="uid://7lhbw67etcks" path="res://pause_menu.tscn" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://dvhrdsgfc5kdl" path="res://LeftBtn.png" id="10_4c57u"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
+texture = ExtResource("2_5vw27")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4c57u"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_kek77")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=255281156]
+script = ExtResource("1_5vw27")
+
+[node name="Board" type="TileMapLayer" parent="." unique_id=127456754]
+position = Vector2(32, 32)
+tile_set = SubResource("TileSet_4c57u")
+
+[node name="CurrentPiece" type="TileMapLayer" parent="." unique_id=526257598]
+position = Vector2(32, 32)
+tile_set = SubResource("TileSet_4c57u")
+
+[node name="NextPiece" type="TileMapLayer" parent="." unique_id=2069501441]
+position = Vector2(512, 96)
+tile_set = SubResource("TileSet_4c57u")
+
+[node name="Border" type="TileMapLayer" parent="." unique_id=826281207]
+tile_map_data = PackedByteArray("AAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABABUAAAAHAAAAAAACABUAAAAHAAAAAAADABUAAAAHAAAAAAAEABUAAAAHAAAAAAAFABUAAAAHAAAAAAAGABUAAAAHAAAAAAAHABUAAAAHAAAAAAAIABUAAAAHAAAAAAAJABUAAAAHAAAAAAAKABUAAAAHAAAAAAALABUAAAAHAAAAAAALABQAAAAHAAAAAAALABMAAAAHAAAAAAALABIAAAAHAAAAAAALABEAAAAHAAAAAAALABAAAAAHAAAAAAALAA8AAAAHAAAAAAALAA4AAAAHAAAAAAALAA0AAAAHAAAAAAALAAwAAAAHAAAAAAALAAsAAAAHAAAAAAALAAoAAAAHAAAAAAALAAkAAAAHAAAAAAALAAgAAAAHAAAAAAALAAcAAAAHAAAAAAALAAYAAAAHAAAAAAALAAUAAAAHAAAAAAALAAQAAAAHAAAAAAALAAMAAAAHAAAAAAALAAIAAAAHAAAAAAALAAEAAAAHAAAAAAA=")
+tile_set = SubResource("TileSet_4c57u")
+
+[node name="Piece" type="Node2D" parent="." unique_id=1311699203]
+script = ExtResource("8_vivmo")
+
+[node name="DropTimer" type="Timer" parent="." unique_id=301558815]
+autostart = true
+
+[node name="PauseMenu" parent="." unique_id=1915142642 instance=ExtResource("9_kek77")]
+unique_name_in_owner = true
+visible = false
+offset_left = 322.0
+offset_top = 303.0
+offset_right = 322.0
+offset_bottom = 303.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=619192241]
+process_mode = 3
+
+[node name="GameOver" type="Label" parent="HUD" unique_id=1001917235]
+visible = false
+offset_left = 71.0
+offset_top = 250.0
+offset_right = 360.0
+offset_bottom = 317.0
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGame" type="Button" parent="HUD" unique_id=871490511]
+visible = false
+offset_left = 84.0
+offset_top = 339.0
+offset_right = 345.0
+offset_bottom = 414.0
+theme_override_font_sizes/font_size = 32
+text = "New Game"
+
+[node name="Score" type="Label" parent="HUD" unique_id=189382865]
+offset_left = 423.0
+offset_top = 195.0
+offset_right = 573.0
+offset_bottom = 237.0
+theme_override_font_sizes/font_size = 30
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="HUD" unique_id=287139233]
+offset_left = 418.0
+offset_top = 27.0
+offset_right = 618.0
+offset_bottom = 177.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5vw27")
+
+[node name="Pause" type="Button" parent="HUD" unique_id=1582538807]
+unique_name_in_owner = true
+offset_left = 444.0
+offset_top = 308.0
+offset_right = 591.0
+offset_bottom = 383.0
+theme_override_font_sizes/font_size = 48
+text = "Pause"
+
+[node name="Left" type="TouchScreenButton" parent="HUD" unique_id=214440844]
+position = Vector2(407, 515)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("10_4c57u")
+action = "left"
+
+[node name="Up" type="TouchScreenButton" parent="HUD" unique_id=2024888543]
+position = Vector2(554, 417)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("10_4c57u")
+action = "up"
+
+[node name="Right" type="TouchScreenButton" parent="HUD" unique_id=628904399]
+position = Vector2(620, 606)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("10_4c57u")
+action = "right"
+
+[node name="Down" type="TouchScreenButton" parent="HUD" unique_id=220603937]
+position = Vector2(464, 720)
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("10_4c57u")
+action = "down"
